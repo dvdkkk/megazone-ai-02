@@ -2961,11 +2961,19 @@ button, input, select {
 .apply-yellow-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 48px;
+  gap: 36px;
   align-items: center;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 720px) {
+  .apply-yellow-layout {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 32px;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
   .apply-yellow-layout {
     grid-template-columns: 1fr 1.15fr;
     gap: 60px;
@@ -2986,9 +2994,16 @@ button, input, select {
   margin-bottom: 24px;
 }
 
+@media (max-width: 1023px) {
+  .apply-yellow-title {
+    font-size: 34px;
+    margin-bottom: 18px;
+  }
+}
+
 @media (max-width: 640px) {
   .apply-yellow-title {
-    font-size: 32px;
+    font-size: 30px;
   }
 }
 
@@ -3017,42 +3032,35 @@ button, input, select {
   gap: 16px;
   text-decoration: none;
   color: inherit;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-/* PC/Desktop Environment: Disable link behavior & cursor */
-@media (min-width: 768px) {
-  a.apply-contact-item {
-    cursor: default;
-    pointer-events: none;
-  }
-  .footer-tel-link {
-    color: inherit;
-    text-decoration: none;
-    cursor: default;
-    pointer-events: none;
-  }
+a.apply-contact-item {
+  cursor: pointer;
+  pointer-events: auto;
 }
 
-/* Mobile Environment: Enable call link behavior & cursor */
-@media (max-width: 767px) {
-  a.apply-contact-item {
-    cursor: pointer;
-    pointer-events: auto;
-  }
-  a.apply-contact-item:active .apply-contact-value.phone-number {
-    opacity: 0.8;
-  }
-  .footer-tel-link {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    font-weight: 700;
-    cursor: pointer;
-    pointer-events: auto;
-  }
-  .footer-tel-link:hover {
-    color: #00d2ff;
-  }
+a.apply-contact-item:hover {
+  transform: translateX(3px);
+  opacity: 0.9;
+}
+
+a.apply-contact-item:active .apply-contact-value.phone-number {
+  opacity: 0.8;
+}
+
+.footer-tel-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.2s ease;
+}
+
+.footer-tel-link:hover {
+  color: #00d2ff;
 }
 
 .apply-icon-circle {
@@ -3112,6 +3120,182 @@ button, input, select {
   padding: 28px 32px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
   color: #000000;
+}
+
+/* Right Consultation CTA Card (Section 15) */
+.apply-consult-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 36px 36px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12);
+  color: #0f172a;
+}
+
+@media (max-width: 640px) {
+  .apply-consult-card {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+}
+
+.apply-consult-badge-row {
+  margin-bottom: 16px;
+}
+
+.apply-consult-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(0, 100, 255, 0.08);
+  border: 1px solid rgba(0, 100, 255, 0.2);
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0064ff;
+}
+
+.apply-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0064ff;
+  box-shadow: 0 0 0 0 rgba(0, 100, 255, 0.6);
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 100, 255, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(0, 100, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 100, 255, 0);
+  }
+}
+
+.apply-consult-title {
+  font-size: 26px;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.apply-consult-title .purple-dot {
+  color: #5b50f6;
+  font-size: 16px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.apply-consult-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #475569;
+  margin-bottom: 24px;
+  word-break: keep-all;
+}
+
+.apply-consult-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 28px;
+}
+
+.apply-checklist-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+.apply-check-icon {
+  color: #0064ff;
+  flex-shrink: 0;
+}
+
+/* Main Consultation Application Button (Naver Form) */
+.apply-naver-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: linear-gradient(135deg, #03C75A 0%, #02b04f 100%);
+  color: #ffffff;
+  padding: 18px 24px;
+  border-radius: 16px;
+  text-decoration: none;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(3, 199, 90, 0.35);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.apply-naver-btn:hover {
+  background: linear-gradient(135deg, #02b652 0%, #019944 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(3, 199, 90, 0.45);
+  color: #ffffff;
+}
+
+.apply-naver-btn:active {
+  transform: translateY(0);
+}
+
+.apply-naver-btn-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.apply-naver-logo-tag {
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.apply-naver-btn-text {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.apply-naver-btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.apply-naver-btn:hover .apply-naver-btn-icon {
+  transform: translate(2px, -2px);
 }
 
 @media (max-width: 640px) {
